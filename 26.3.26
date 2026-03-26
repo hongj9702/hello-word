@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 13-14 拼字挑戰</title>
+    <style>
+        body { font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; background: #fdfcf0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 20px; margin: 0; }
+        .card { width: 160px; height: 110px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.5s; transform-style: preserve-3d; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 8px; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 8px; padding: 10px; box-sizing: border-box; font-size: 1rem; }
+        .card-front { background-color: #ffffff; color: #2c3e50; border: 2px solid #e67e22; }
+        .card-back { background-color: #e67e22; color: white; transform: rotateY(180deg); font-weight: bold; }
+        h1 { width: 100%; text-align: center; color: #d35400; font-size: 1.5rem; margin-bottom: 20px; }
+        .unit-tag { font-size: 0.7rem; position: absolute; top: 5px; left: 5px; color: #bdc3c7; }
+    </style>
+</head>
+<body>
+    <h1>🎯 Unit 13-14 拼字翻面卡</h1>
+
+    <script>
+        const vocabulary = [
+            // Unit 13-1
+            ["命運", "destiny"], ["有敵意的", "hostile"], ["代理人/經紀人", "agent"], ["保證", "assurance"], ["有影響力的", "influential"], ["閒置的", "idle"], ["豪宅", "mansion"], ["避難所", "refuge"], ["催促", "urge"],
+            // Unit 13-2
+            ["聚會", "gathering"], ["冷漠的", "indifferent"], ["申請/應用", "application"], ["障礙", "barrier"], ["吸引/抓牢", "grip"], ["決心/解決", "resolve"], ["坦承", "confess"], ["懇求", "plead"], ["揭露", "disclose"],
+            // Unit 13-3
+            ["初登場", "debut"], ["培養/促進", "foster"], ["自信", "confidence"], ["提倡", "advocate"], ["性別", "gender"], ["不忠的", "unfaithful"], ["平等", "equality"], ["強調", "underline"], ["議題/問題", "issue"],
+            // Unit 14-1
+            ["促進", "facilitate"], ["習慣的", "accustomed"], ["中樞/脊椎", "backbone"], ["誤解", "misconception"], ["利用", "utilize"], ["傳送", "transmit"], ["承受", "withstand"], ["異常地", "exceptionally"], ["強健的", "robust"],
+            // Unit 14-2
+            ["框架/架構", "framework"], ["錨", "anchor"], ["刮到", "scrape"], ["危險", "hazard"], ["提升", "elevate"], ["協調的", "coordinated"], ["監視", "surveillance"], ["資產", "asset"], ["全面的", "comprehensive"]
+        ];
+
+        vocabulary.forEach(item => {
+            document.write(`
+                <div class="card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front">${item[0]}</div>
+                        <div class="card-back">${item[1]}</div>
+                    </div>
+                </div>
+            `);
+        });
+    </script>
+</body>
+</html>
